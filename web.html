@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Pendinginan Newton</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { margin: 5px; }
+        button { margin: 5px; }
+        .box { margin-top: 20px; padding: 10px; border: 1px solid #ccc; width: 450px; }
+    </style>
+</head>
+<body>
+
+<h2>Kalkulator Pendinginan Newton</h2>
+
+<div class="box">
+    <h3>Hitung Suhu Setelah Waktu Tertentu</h3>
+    Suhu awal (T0): <input type="number" id="T0"><br>
+    Suhu lingkungan (Tenv): <input type="number" id="Tenv"><br>
+    Konstanta pendinginan (k): <input type="number" id="k"><br>
+    Waktu (menit): <input type="number" id="time"><br>
+    <button onclick="hitungSuhu()">Hitung Suhu</button>
+    <p id="hasil1"></p>
+</div>
+
+<div class="box">
+    <h3>Mencari Koefisien Pendinginan (k)</h3>
+    Suhu awal (T0): <input type="number" id="T0_k"><br>
+    Suhu lingkungan (Tenv): <input type="number" id="Tenv_k"><br>
+    Suhu akhir (T): <input type="number" id="T_k"><br>
+    Waktu (menit): <input type="number" id="time_k"><br>
+    <button onclick="cariK()">Hitung k</button>
+    <p id="hasil2"></p>
+</div>
+
+<div class="box">
+    <h3>Mencari Waktu Pendinginan</h3>
+    Suhu awal (T0): <input type="number" id="T0_t"><br>
+    Suhu lingkungan (Tenv): <input type="number" id="Tenv_t"><br>
+    Suhu akhir (T): <input type="number" id="T_t"><br>
+    Konstanta pendinginan (k): <input type="number" id="k_t"><br>
+    <button onclick="cariWaktu()">Hitung Waktu</button>
+    <p id="hasil3"></p>
+</div>
+
+<script>
+    function hitungSuhu() {
+        let T0 = parseFloat(document.getElementById("T0").value);
+        let Tenv = parseFloat(document.getElementById("Tenv").value);
+        let k = parseFloat(document.getElementById("k").value);
+        let time = parseFloat(document.getElementById("time").value);
+
+        let Tt = Tenv + (T0 - Tenv) * Math.exp(-k * time);
+        document.getElementById("hasil1").innerHTML = "Suhu setelah " + time + " menit adalah: " + Tt.toFixed(2) + "°C";
+    }
+
+    function cariK() {
+        let T0 = parseFloat(document.getElementById("T0_k").value);
+        let Tenv = parseFloat(document.getElementById("Tenv_k").value);
+        let T = parseFloat(document.getElementById("T_k").value);
+        let time = parseFloat(document.getElementById("time_k").value);
+
+        let k = -(1 / time) * Math.log((T - Tenv) / (T0 - Tenv));
+        document.getElementById("hasil2").innerHTML = "Konstanta pendinginan (k): " + k.toFixe
